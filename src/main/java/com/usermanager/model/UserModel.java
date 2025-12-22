@@ -1,31 +1,34 @@
 package com.usermanager.model;
 
+import java.time.LocalDate;
+
 public class UserModel {
 
-    private Integer id;
+    private int id;
     private String nom;
     private String prenom;
     private String email;
-    private String password;
-    private UserRole role;
+    private String adress;
+    private String  cin;
+    private String numero;
 
-    public UserModel() {
-        this.role = UserRole.USER;
-    }
+    public UserModel() {}
 
-    public UserModel(String nom,String prenom, String email, String password) {
+    public UserModel(String nom, String prenom, String email, String adress, String cin, String numero) {
         this();
         this.nom = nom;
         this.prenom = prenom;
         this.email = email;
-        this.password = password;
+        this.adress = adress;
+        this.cin = cin;
+        this.numero = numero;
     }
 
-    public Integer getId() {
+    public int getId() {
         return id;
     }
 
-    public void setId(Integer id) {
+    public void setId(int id) {
         this.id = id;
     }
 
@@ -45,7 +48,6 @@ public class UserModel {
         this.prenom = prenom;
     }
 
-
     public String getEmail() {
         return email;
     }
@@ -54,20 +56,28 @@ public class UserModel {
         this.email = email;
     }
 
-    public String getPassword() {
-        return password;
+    public String getAdress() {
+        return adress;
     }
 
-    public void setPassword(String password) {
-        this.password = password;
+    public void setAdress(String adress) {
+        this.adress = adress;
     }
 
-    public UserRole getRole() {
-        return role;
+    public String  getCin() {
+        return cin;
     }
 
-    public void setRole(UserRole role) {
-        this.role = role;
+    public void setCin(String cin) {
+        this.cin = cin;
+    }
+
+    public String getNumero() {
+        return numero;
+    }
+
+    public void setNumero(String numero) {
+        this.numero = numero;
     }
 
     @Override
@@ -77,7 +87,6 @@ public class UserModel {
                 ", nom='" + nom + '\'' +
                 ", prenom='" + prenom + '\'' +
                 ", email='" + email + '\'' +
-                 ", role=" + role +
                 '}';
     }
 }

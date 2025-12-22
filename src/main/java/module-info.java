@@ -6,6 +6,7 @@ module com.example.gestion_electronic_documents {
     requires java.desktop;
     requires javafx.base;
     requires javafx.graphics;
+    requires static lombok;
 
     opens com.usermanager.controller to javafx.fxml;
 

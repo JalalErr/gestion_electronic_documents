@@ -3,7 +3,7 @@ package com.usermanager.service;
 import com.usermanager.dao.DAOFactory;
 import com.usermanager.dao.UserDAO;
 import com.usermanager.exception.DuplicateDataException;
-import com.usermanager.model.UserModel;
+import com.usermanager.model.AdminModel;
 import com.usermanager.model.UserRole;
 import com.usermanager.exception.DAOException;
 
@@ -11,20 +11,22 @@ import java.util.List;
 import java.util.Optional;
 
 
-public class UserService {
+public class AdminService {
 
     private final UserDAO userDAO;
 
-    public UserService() {
+    public AdminService() {
         this.userDAO = DAOFactory.getInstance().getUserDAO();
     }
 
-    public UserService(UserDAO userDAO) {
+    public AdminService(UserDAO userDAO) {
         this.userDAO = userDAO;
     }
 
-    public UserModel createUser(UserModel user) {
-        validateUser(user);
+    public AdminModel createUser(AdminModel user) {
+        System.out.println("User Service");
+        //validateUser(user);
+        System.out.println("User Service after validation");
 
         if (userDAO.existsByUsername(user.getNom())) {
             throw new DuplicateDataException("Username already exists: " + user.getNom());
@@ -37,35 +39,13 @@ public class UserService {
         return userDAO.save(user);
     }
 
+    public  Optional<AdminModel>  login(String email, String password) {
+        System.out.println("Hello from User Service");
 
-    public boolean deleteUser(Integer id) {
-        return userDAO.delete(id);
+        return userDAO.authenticate(email, password);
     }
 
-    public Optional<UserModel> getUserById(Integer id) {
-        return userDAO.findById(id);
-    }
-
-    public Optional<UserModel> getUserByUsername(String username) {
-        return userDAO.findByUsername(username);
-    }
-
-    public List<UserModel> getAllUsers() {
-        return userDAO.findAll();
-    }
-
-    public List<UserModel> getUsersByRole(UserRole role) {
-        return userDAO.findByRole(role);
-    }
-
-    public List<UserModel> searchUsers(String keyword) {
-        if (keyword == null || keyword.trim().isEmpty()) {
-            return getAllUsers();
-        }
-        return userDAO.searchByName(keyword);
-    }
-
-    public boolean authenticateUser(String username, String password) {
+    public  Optional<AdminModel>  authenticateUser(String username, String password) {
         if (username == null || username.trim().isEmpty()) {
             throw new DAOException("Username is required");
         }
@@ -75,11 +55,38 @@ public class UserService {
         return userDAO.authenticate(username, password);
     }
 
+    public boolean deleteUser(Integer id) {
+        return userDAO.delete(id);
+    }
+
+    public Optional<AdminModel> getUserById(Integer id) {
+        return userDAO.findById(id);
+    }
+
+    public Optional<AdminModel> getUserByUsername(String username) {
+        return userDAO.findByUsername(username);
+    }
+
+    public List<AdminModel> getAllUsers() {
+        return userDAO.findAll();
+    }
+
+    public List<AdminModel> getUsersByRole(UserRole role) {
+        return userDAO.findByRole(role);
+    }
+
+    public List<AdminModel> searchUsers(String keyword) {
+        if (keyword == null || keyword.trim().isEmpty()) {
+            return getAllUsers();
+        }
+        return userDAO.searchByName(keyword);
+    }
+
     public long getTotalUserCount() {
         return userDAO.count();
     }
 
-    private void validateUser(UserModel user) {
+    private void validateUser(AdminModel user) {
         if (user.getNom() == null || user.getNom().trim().isEmpty()) {
             throw new DAOException("Username is required");
         }
@@ -106,10 +113,6 @@ public class UserService {
 
         if (user.getPassword().length() < 6) {
             throw new DAOException("Password must be at least 6 characters");
-        }
-
-        if (user.getRole() == null) {
-            throw new DAOException("Role is required");
         }
     }
 

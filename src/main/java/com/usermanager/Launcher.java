@@ -18,9 +18,12 @@ public class Launcher extends Application{
 
         System.out.println("✓ Database connection successful");
 
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/login.fxml"));
+        //FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/LoginPage.fxml"));
+        //FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/LoginPage.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/UsersManager/AddUsersForme.fxml"));
+        //FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/UsersManager/ListeUsers.fxml"));
 
-        Scene scene = new Scene(loader.load(), 600, 400);
+        Scene scene = new Scene(loader.load(), 600, 700);
         //stage.setTitle("Login");
         stage.setScene(scene);
         stage.show();
@@ -29,7 +32,7 @@ public class Launcher extends Application{
         javafx.scene.control.Alert alert = new javafx.scene.control.Alert(
                 javafx.scene.control.Alert.AlertType.ERROR);
         alert.setTitle(title);
-        alert.setHeaderText(null);
+        alert.setHeaderText("Login");
         alert.setContentText(message);
         alert.showAndWait();
     }
